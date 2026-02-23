@@ -1,0 +1,143 @@
+/* ===== Navbar ===== */
+.navbar {
+  background: #fff;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;   /* تمركز عمودي لكل العناصر */
+  justify-content: center;
+  height: 90px;
+}
+
+.navbar-container {
+  width: 100%;
+  max-width: 1440px;
+  display: flex;
+  align-items: center;   /* تمركز عمودي */
+  justify-content: space-between;
+  padding: 0 24px;
+}
+
+/* ===== Logo ===== */
+.navbar-logo img {
+  height: 56px;
+  width: 208px;
+  object-fit: contain;
+  cursor: pointer;
+}
+
+/* ===== Links ===== */
+.navbar-links {
+  display: flex;
+  align-items: center; /* تمركز عمودي */
+  gap: 50px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  color: #151616;
+}
+
+.navbar-links li .nav-link {
+  font-weight: 500;
+  font-size: 15px;
+  color: #151616;
+}
+
+
+
+/* Dropdown menu */
+.dropdown-menu {
+  border-radius: 12px;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+ width: 278px;
+ height: 184px;
+}
+
+.dropdown-menu li {
+  color: #0A0A0A;
+}
+/* منع تأثير الـ hover على عناصر الـ dropdown */
+.dropdown-menu li,
+.dropdown-menu li button {
+  background: transparent;  /* خلي الخلفية ثابتة */
+  color: #0A0A0A;           /* خلي النص ثابت */
+}
+
+.dropdown-menu li:hover,
+.dropdown-menu li button:hover {
+  background: transparent;  /* تمنع أي تغيير عند hover */
+  color: #0A0A0A;           /* تمنع تغير لون النص */
+       /* المؤشر العادي بدل pointer */
+}
+
+
+
+/* ===== Right Side ===== */
+.navbar-actions {
+  display: flex;
+  align-items: center;   /* تمركز عمودي */
+  gap: 16px;
+}
+
+.avatar {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+}
+
+.icon-btn {
+ width: 50px;
+ height: 50px;
+  border: none;
+ background: none;
+  padding: 8px;
+  cursor: pointer;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.bell{
+     width: 50px;
+ height: 50px;
+}
+
+
+.badge {
+  position: absolute;
+  top: -8px;
+  right: -19px;
+  background: #FD0606;
+  color: #fff;
+  font-size: 16px;
+  padding: 7px 12px;
+ 
+  border-radius: 50%;
+}
+
+/* ===== ChatBot Button ===== */
+.chat {
+  width: 89px;                /* حسب الفيجما */
+  height: 89px;
+  border-radius: 50%;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  display: flex;
+  align-items: center;       /* تمركز عمودي */
+  justify-content: center;   /* تمركز أفقي */
+  overflow: hidden;
+  background: none;
+  position: relative;
+  margin-top: 20px;
+}
+
+.chat img {
+ width: 90%;            /* نسمح للصورة بالحفاظ على نسبة أبعادها */
+  height: 90%;              /* تملي ارتفاع الزر بالكامل */
+  display: block;
+  transform: scale(1.1);     /* تكبير الصورة قليلًا لتملأ الزر بصريًا */
+  object-fit: contain;
+}

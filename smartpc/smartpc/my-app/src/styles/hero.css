@@ -1,0 +1,448 @@
+:root {
+  --blue: #155DFC;
+  --text-dark: #0A0A0A;
+  --text-muted: #6b7280;
+  --bg-light: #f9fafb;
+  --bg-purple-light: #e9d5ff;
+}
+
+/* ---------- WRAPPER ---------- */
+.hero-wrapper {
+  background: linear-gradient(180deg, #ffffff 0%, #f5f3ff 40%, #ede9fe 100%);
+  min-height: 100vh;
+  position: relative;
+}
+
+/* ---------- HERO MAIN ---------- */
+.hero-main-section {
+  background: transparent;
+  padding: 40px 0 0 0;
+  position: relative;
+}
+
+.hero-info-section {
+  background: transparent;
+  padding: 40px 0 100px 0;
+  position: relative;
+}
+
+.hero-container-custom {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 70px 0 120px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.hero-info-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 60px;
+}
+
+/* ---------- WELCOME BADGE ---------- */
+.hero-welcome-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #eff6ff;
+  border: 1px solid #dbeafe;
+  padding: 7px 40px;
+  border-radius: 10px;
+  font-size: 18px;
+  font-weight: 500;
+  color: #155dfc;
+  margin: 0 auto 10px;
+  width: fit-content;
+}
+
+
+.hero-welcome-badge img {
+  transition: filter ease;
+}
+
+.hero-button-primary img{
+  transition: filter ease;
+  filter: brightness(0) invert(1);
+}
+
+.hero-welcome-badge:hover img {
+  filter: brightness(0) invert(1);
+}
+.hero-welcome-badge:hover {
+  background: #5b7cff;
+  color: #ffffff;
+}
+
+/* ---------- LAYOUT ---------- */
+.hero-row-custom {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+  min-height: 550px;
+  width: 100%;
+}
+
+.hero-text-column {
+  padding-right: 40px;
+}
+
+/* ---------- TEXT ---------- */
+.hero-heading {
+  font-size: 48px;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -1.5px;
+  color: var(--text-dark);
+  margin-bottom: 24px;
+}
+
+.hero-heading-blue {
+  color: var(--blue);
+  font-weight: 700;
+}
+
+.hero-subheading {
+  font-size: 26px;
+  line-height: 1.7;
+  color: var(--text-muted);
+  max-width: 580px;
+  margin-bottom: 40px;
+}
+
+.hero-bold-blue {
+  color: var(--blue);
+  font-weight: 700;
+}
+
+/* ---------- BUTTONS ---------- */
+.hero-buttons-wrapper {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+
+.hero-button-primary {
+  padding: 14px 32px;
+  background: var(--blue);
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 14px rgba(59, 130, 246, 0.4);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.hero-button-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(59, 130, 246, 0.5);
+  background: #2563eb;
+}
+
+.hero-button-secondary {
+  padding: 14px 50px;
+  background: #ffffff;
+  color: var(--blue);
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.hero-button-secondary:hover {
+  background: #f9fafb;
+  border-color: #d1d5db;
+  transform: translateY(-2px);
+}
+
+/* ---------- IMAGE ---------- */
+.hero-image-column {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-laptop-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 500px;
+  height: 400px;
+  perspective: 1600px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-laptop-img {
+  max-width: 80%;
+  width: 80%;
+  height: auto;
+  filter: drop-shadow(0 25px 50px rgba(139, 92, 246, 0.22));
+  position: relative;
+  z-index: 2;
+}
+
+.hero-laptop-wrapper::before {
+  content: "";
+  position: absolute;
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(
+    circle,
+    rgba(196, 181, 253, 0.45) 0%,
+    rgba(167, 139, 250, 0.25) 40%,
+    transparent 70%
+  );
+  filter: blur(80px);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.hero-laptop-wrapper::after {
+  content: "";
+  position: absolute;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 350px;
+  height: 350px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at center,
+    rgba(216, 180, 254, 0.35) 0%,
+    rgba(192, 132, 252, 0.2) 30%,
+    rgba(167, 139, 250, 0.12) 50%,
+    transparent 70%
+  );
+  filter: blur(75px);
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* ---------- INFO SECTION ---------- */
+.hero-info-text {
+  text-align: center;
+  font-size: 24px;
+  margin-bottom: 30px;
+  line-height: 1.6;
+  color: var(--text-dark);
+  max-width: 1200px;
+  margin-left: 30px;
+  
+}
+
+.hero-icons-grid {
+  display: flex;
+  justify-content: center;
+  gap: 60px;
+  margin-bottom: 80px;
+  flex-wrap: wrap;
+}
+
+.hero-icon-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 500;
+  font-size: 16px;
+  color: var(--blue);
+  position: relative;
+}
+
+/* ---------- BRANDS ---------- */
+.hero-brands-slider {
+  padding-bottom: 120px;
+  padding-left: 0;
+}
+
+.hero-brands-track {
+  display: flex;
+  width: max-content;
+  animation: scrollMarquee 40s linear infinite;
+  padding-left: 0;
+}
+
+.hero-brands-group {
+  display: flex;
+  align-items: center;
+  gap: 100px;
+  padding-right: 100px;
+}
+
+.hero-brands-group:first-child {
+  padding-left: 60px;
+}
+
+.hero-brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 100px;
+}
+
+.brand-dell-logo {
+  filter: drop-shadow(0 2px 4px rgba(0, 125, 184, 0.1));
+  width: 90px;
+  height: 90px;
+}
+
+.brand-hp-logo {
+  filter: drop-shadow(0 2px 4px rgba(0, 150, 214, 0.1));
+  width: 100px;
+  height: 80px;
+}
+
+.brand-lenovo {
+  font-size: 42px;
+  color: #e2231a;
+  font-weight: 700;
+}
+
+.brand-apple-logo {
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
+  width: 65px;
+  height: 75px;
+}
+
+.brand-asus {
+  font-size: 46px;
+  color: #005baa;
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+
+.brand-lg-logo {
+  width: 75px;
+  height: 75px;
+}
+
+.brand-samsung {
+  font-size: 38px;
+  color: #1428a0;
+  font-weight: 700;
+}
+
+.brand-acer {
+  font-size: 42px;
+  color: #83b81a;
+  font-weight: 700;
+}
+
+.brand-msi {
+  font-size: 44px;
+  color: #000000;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+/* ---------- WAVE ---------- */
+.hero-wave-wrapper {
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 100%;
+  height: 250px;
+  overflow: hidden;
+  pointer-events: none;
+  line-height: 0;
+}
+
+.hero-wave-wrapper svg {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.hero-wave-wrapper svg path {
+  fill: #ffffff;
+}
+
+/* ---------- NAVIGATION ARROWS ---------- */
+.hero-nav-arrows {
+  position: absolute;
+  bottom: 100px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 0;
+  z-index: 10;
+}
+
+.hero-nav-arrow {
+  width: 50px;
+  height: 50px;
+  background: #1f2937;
+  border: none;
+  color: white;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+}
+
+.hero-nav-prev {
+  border-radius: 10px 0 0 10px;
+}
+
+.hero-nav-next {
+  border-radius: 0 10px 10px 0;
+}
+
+.hero-nav-arrow:hover {
+  background: #374151;
+}
+
+@keyframes scrollMarquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 1024px) {
+  .hero-row-custom {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .hero-heading {
+    font-size: 48px;
+  }
+
+  .hero-laptop-wrapper {
+    max-width: 400px;
+    height: 320px;
+  }
+
+  .hero-laptop-img {
+    max-width: 90%;
+    width: 90%;
+  }
+
+  .hero-icons-grid {
+    gap: 40px;
+  }
+
+  .hero-brands-group {
+    gap: 80px;
+    padding-right: 80px;
+  }
+}
