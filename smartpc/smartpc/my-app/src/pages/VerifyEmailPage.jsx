@@ -1,18 +1,18 @@
 import React, { useState, useRef } from 'react';
-import { Cpu, Mail, CheckCircle } from 'lucide-react';
+import { CheckCircle } from 'lucide-react';
+import logo from '../assets/logo.svg';
 
 const VerifyEmailPage = ({ setCurrentPage }) => {
   const [code, setCode] = useState(['', '', '', '', '', '']);
   const [isVerified, setIsVerified] = useState(false);
+  const [showSuccess, setShowSuccess] = useState(false);
   const inputRefs = useRef([]);
 
   const handleChange = (index, value) => {
-    if (value.length > 1) return;
-
+    if (!/^\d?$/.test(value)) return;
     const newCode = [...code];
     newCode[index] = value;
     setCode(newCode);
-
     if (value && index < 5) {
       inputRefs.current[index + 1]?.focus();
     }
@@ -27,9 +27,9 @@ const VerifyEmailPage = ({ setCurrentPage }) => {
   const handleVerify = () => {
     const fullCode = code.join('');
     if (fullCode.length === 6) {
-      setIsVerified(true);
+      setShowSuccess(true);
       setTimeout(() => {
-        setCurrentPage('dashboard');
+        setCurrentPage('newpassword');
       }, 2000);
     }
   };
@@ -40,17 +40,19 @@ const VerifyEmailPage = ({ setCurrentPage }) => {
 
   if (isVerified) {
     return (
-      <div className="bg-success bg-opacity-10 min-vh-100 d-flex align-items-center justify-content-center py-5">
-        <div className="col-md-6 col-lg-5">
-          <div className="card shadow rounded-4 p-4 text-center">
-            <div className="rounded-circle bg-success bg-opacity-25 d-flex align-items-center justify-content-center mx-auto mb-4" style={{ width: '80px', height: '80px' }}>
-              <CheckCircle size={48} className="text-success" />
-            </div>
-            <h2 className="h4 fw-bold text-success mb-3">Verified Successfully!</h2>
-            <p className="text-muted mb-4">Your email has been verified. Redirecting to dashboard...</p>
-            <div className="spinner-border text-success" role="status">
-              <span className="visually-hidden">Loading...</span>
-            </div>
+      <div style={styles.wrapper}>
+        <div style={{ ...styles.circle, ...styles.circleLeft }} />
+        <div style={{ ...styles.circle, ...styles.circleRight }} />
+        <div style={{ ...styles.circle, ...styles.circleTopRight }} />
+        <div style={styles.card}>
+          <img src={logo} alt="TECHWISE Logo" style={styles.logo} />
+          <div style={{ ...styles.iconWrap, background: '#e6f9f0', marginTop: '16px' }}>
+            <CheckCircle size={48} color="#22c55e" />
+          </div>
+          <h2 style={{ ...styles.title, color: '#22c55e', marginTop: '16px' }}>Verified Successfully!</h2>
+          <p style={styles.subtitle}>Your email has been verified. Redirecting to dashboard...</p>
+          <div className="spinner-border text-success mt-2" role="status">
+            <span className="visually-hidden">Loading...</span>
           </div>
         </div>
       </div>
@@ -58,76 +60,254 @@ const VerifyEmailPage = ({ setCurrentPage }) => {
   }
 
   return (
-    <div className="bg-light min-vh-100 d-flex align-items-center justify-content-center py-5">
-      <div className="col-md-6 col-lg-5">
-        <div className="card shadow rounded-4 p-4">
-          {/* Logo & Title */}
-          <div className="text-center mb-4">
-            <div className="d-flex align-items-center justify-content-center gap-2 mb-3">
-              <Cpu className="text-primary" size={40} />
-              <span className="h3 fw-bold mb-0">TECHWISE</span>
-            </div>
-            <div className="rounded-circle bg-primary bg-opacity-10 d-flex align-items-center justify-content-center mx-auto mb-3" style={{ width: '64px', height: '64px' }}>
-              <Mail size={32} className="text-primary" />
-            </div>
-            <h2 className="h5 fw-bold mb-1">Verification</h2>
-            <p className="text-muted mb-0">We have sent a verification code to your email</p>
-            <p className="small text-primary mt-1">example@email.com</p>
-          </div>
+    <div style={styles.wrapper}>
+      {/* الدائرة الأولى - شمال يسار */}
+      <div style={{ ...styles.circle, ...styles.circleLeft }} />
+      {/* الدائرة الثانية - يمين تحت */}
+      <div style={{ ...styles.circle, ...styles.circleRight }} />
+      {/* الدائرة الثالثة - يمين فوق */}
+      <div style={{ ...styles.circle, ...styles.circleTopRight }} />
 
-          {/* Code Input */}
-          <div className="mb-4 text-center">
-            <label className="form-label d-block mb-3">Enter 6-digit code</label>
-            <div className="d-flex justify-content-center gap-2">
-              {code.map((digit, index) => (
-                <input
-                  key={index}
-                  ref={(el) => (inputRefs.current[index] = el)}
-                  type="text"
-                  maxLength={1}
-                  value={digit}
-                  onChange={(e) => handleChange(index, e.target.value)}
-                  onKeyDown={(e) => handleKeyDown(index, e)}
-                  className="form-control text-center fw-bold fs-4 border border-secondary rounded"
-                  style={{ width: '3rem', height: '3rem' }}
-                />
-              ))}
-            </div>
-          </div>
+      <div style={styles.card}>
 
-          {/* Verify Button */}
-          <button
-            onClick={handleVerify}
-            disabled={code.join('').length !== 6}
-            className="btn btn-primary w-100 fw-semibold mb-3"
-          >
-            Verify Email
-          </button>
+        {/* Logo من الـ signup */}
+        <div style={styles.logoWrap}>
+          <img src={logo} alt="TECHWISE Logo" style={styles.logo} />
+        </div>
 
-          {/* Resend Code */}
-          <div className="text-center mb-3">
-            <p className="small text-muted mb-1">Didn't receive the code?</p>
-            <button
-              onClick={handleResend}
-              className="btn btn-link p-0 text-primary fw-semibold small"
-            >
-              Resend Code
-            </button>
-          </div>
+        {/* Title */}
+        <h2 style={styles.title}>Verification</h2>
+        <p style={styles.subtitle}>
+          We have sent code to your email<br />
+          <span style={styles.subtitle}>sr1734@fayoum.edu.eg</span>
+        </p>
 
-          {/* Back to Login */}
-          <div className="text-center">
-            <button
-              onClick={() => setCurrentPage('login')}
-              className="btn btn-link p-0 text-muted small"
-            >
-              ← Back to Login
-            </button>
+        {/* Code inputs */}
+        <div style={styles.codeSection}>
+          <label style={styles.codeLabel}>Code</label>
+          <div style={styles.inputRow}>
+            {code.map((digit, index) => (
+              <input
+                key={index}
+                ref={(el) => (inputRefs.current[index] = el)}
+                type="text"
+                inputMode="numeric"
+                maxLength={1}
+                value={digit}
+               
+                onChange={(e) => handleChange(index, e.target.value)}
+                onKeyDown={(e) => handleKeyDown(index, e)}
+                style={{
+                  ...styles.codeInput,
+                  borderColor: digit ? '#155DFC' : '#e5e7eb',
+                  color: '#1a1a1a',
+                  background: '#f9fafb',
+                }}
+              />
+            ))}
           </div>
         </div>
+
+        {/* Verify button */}
+        <button
+          onClick={handleVerify}
+          disabled={code.join('').length !== 6}
+          style={{
+            ...styles.verifyBtn,
+            opacity: code.join('').length !== 6 ? 0.7 : 1,
+            cursor: code.join('').length !== 6 ? 'not-allowed' : 'pointer',
+          }}
+        >
+          Verify
+        </button>
+
+        {/* Resend */}
+        <p style={styles.resendText}>
+          Didn't receive the code?{' '}
+          <button onClick={handleResend} style={styles.resendLink}>
+            Try again
+          </button>
+        </p>
       </div>
+      {/* Success Modal */}
+      {showSuccess && (
+        <div style={{
+          position: "fixed", top: 0, left: 0, right: 0, bottom: 0,
+          background: "rgba(0,0,0,0.35)", zIndex: 9999,
+          display: "flex", alignItems: "center", justifyContent: "center",
+        }}>
+          <div style={{
+            background: "#fff", borderRadius: 16, padding: "40px 48px",
+            textAlign: "center", boxShadow: "0 8px 32px rgba(0,0,0,0.15)",
+            minWidth: 320,
+          }}>
+            <div style={{
+              width: 72, height: 72, borderRadius: "50%",
+              background: "#22c55e", margin: "0 auto 20px",
+              display: "flex", alignItems: "center", justifyContent: "center",
+            }}>
+              <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+                <polyline points="20 6 9 17 4 12"/>
+              </svg>
+            </div>
+            <h5 style={{ fontWeight: 700, color: "#1a1a1a", marginBottom: 8, fontSize: 20 }}>Verified Successfully</h5>
+            <p style={{ color: "#aaa", fontSize: 14, margin: 0 }}>Your account has been verified</p>
+            <div style={{ marginTop: 20, height: 4, background: "#e5e7eb", borderRadius: 2, overflow: "hidden" }}>
+              <div style={{ height: "100%", background: "#22c55e", borderRadius: 2, animation: "vprogress 2s linear forwards" }} />
+            </div>
+            <style>{"@keyframes vprogress { from { width: 100%; } to { width: 0%; } }"}</style>
+          </div>
+        </div>
+      )}
     </div>
   );
+};
+
+const styles = {
+  wrapper: {
+    minHeight: '100vh',
+    width: '100%',
+    background: '#ffffff',
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    padding: '50px',
+    position: 'relative',
+    overflow: 'hidden',
+    fontFamily: "'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif",
+  },
+  circle: {
+    position: 'absolute',
+    borderRadius: '50%',
+    background: '#ABC5FF',
+    zIndex: 0,
+  },
+  circleLeft: {
+    width: '300px',
+    height: '320px',
+    top: '90px',
+    left: '-170px',
+    opacity: 0.8,
+  },
+  circleRight: {
+    width: '300px',
+    height: '350px',
+    bottom: '-120px',
+    right: '-170px',
+    opacity: 0.8,
+  },
+  circleTopRight: {
+    width: '300px',
+    height: '350px',
+    top: '-220px',
+    right: '-400px',
+    opacity: 0.6,
+    zIndex: -1,
+  },
+  card: {
+    background: '#ffffff',
+    borderRadius: '10px',
+    padding: '50px 80px',
+    width: '100%',
+    maxWidth: '550px',
+    boxShadow: '0 4px 20px rgba(0, 0, 0, 0.08)',
+    display: 'flex',
+    flexDirection: 'column',
+    alignItems: 'center',
+    position: 'relative',
+    zIndex: 1,
+  },
+  logoWrap: {
+    marginBottom: '20px',
+    textAlign: 'center',
+  },
+  logo: {
+    maxWidth: '220px',
+    height: 'auto',
+  },
+  title: {
+    fontSize: '28px',
+    fontWeight: 700,
+    color: '#1a1a1a',
+    marginBottom: '10px',
+    textAlign: 'center',
+    letterSpacing: '-0.3px',
+  },
+  subtitle: {
+    fontSize: '15px',
+    color: '#6b7280',
+    marginBottom: '28px',
+    textAlign: 'center',
+    lineHeight: 1.6,
+  },
+  email: {
+    color: '#1a1a1a',
+    fontWeight: 500,
+  },
+  codeSection: {
+    width: '100%',
+    marginBottom: '24px',
+  },
+  codeLabel: {
+    display: 'block',
+    fontSize: '18px',
+    color: '#1a1a1a',
+    marginBottom: '12px',
+    fontWeight: 500,
+    opacity: 0.95,
+  },
+  inputRow: {
+    display: 'flex',
+    gap: '12px',
+    justifyContent: 'flex-start',
+  },
+  codeInput: {
+    width: '52px',
+    height: '52px',
+    borderRadius: '8px',
+    border: '1px solid #e5e7eb',
+    textAlign: 'center',
+    fontSize: '22px',
+    fontWeight: 600,
+    outline: 'none',
+    transition: 'border-color 0.2s, box-shadow 0.2s',
+  },
+  verifyBtn: {
+    width: '100%',
+    padding: '15px',
+    background: '#155DFC',
+    color: '#fff',
+    border: 'none',
+    borderRadius: '8px',
+    fontSize: '18px',
+    fontWeight: 600,
+    marginBottom: '24px',
+    letterSpacing: '0.2px',
+    transition: 'background 0.2s',
+  },
+  resendText: {
+    fontSize: '15px',
+    color: '#4A5565',
+    margin: 0,
+    textAlign: 'center',
+  },
+  resendLink: {
+    background: 'none',
+    border: 'none',
+    color: '#155DFC',
+    fontWeight: 500,
+    fontSize: '15px',
+    cursor: 'pointer',
+    padding: 0,
+  },
+  iconWrap: {
+    width: '80px',
+    height: '80px',
+    borderRadius: '50%',
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
 };
 
 export default VerifyEmailPage;

@@ -6,6 +6,7 @@ import LoginPage from './pages/LoginPage';
 import SignUpPage from './pages/SignUpPage';
 import VerifyEmailPage from './pages/VerifyEmailPage';
 import ResetPasswordPage from './pages/ResetPasswordPage';
+import NewPasswordPage from './pages/NewPasswordPage';
 import AboutPage from './pages/AboutPage';
 import ContactPage from './pages/ContactPage';
 import FAQPage from './pages/FAQPage';
@@ -52,6 +53,9 @@ function App() {
       case 'verify':
         return <VerifyEmailPage setCurrentPage={setCurrentPage} />;
 
+      case 'newpassword':
+        return <NewPasswordPage setCurrentPage={setCurrentPage} />;
+
       case 'reset':
         return <ResetPasswordPage setCurrentPage={setCurrentPage} />;
 
@@ -96,7 +100,6 @@ function App() {
       case 'notifications':
         return <NotificationsPage setCurrentPage={setCurrentPage} />;
 
-      // ✅ التغيير الوحيد — بعتنا setIsLoggedIn للـ ProfilePage
       case 'profile':
         return <ProfilePage setCurrentPage={setCurrentPage} setIsLoggedIn={setIsLoggedIn} />;
 
@@ -108,7 +111,7 @@ function App() {
     }
   };
 
-  const authPages = ['login', 'signup', 'verify', 'reset'];
+  const authPages = ['login', 'signup', 'verify', 'reset', 'newpassword'];
   const showNavAndFooter = !authPages.includes(currentPage);
 
   return (
